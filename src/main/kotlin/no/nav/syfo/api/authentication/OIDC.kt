@@ -1,14 +1,12 @@
 package no.nav.syfo.api.authentication
 
-import io.ktor.client.*
 import io.ktor.client.call.*
-import io.ktor.client.engine.apache.*
 import io.ktor.client.request.*
 import kotlinx.coroutines.runBlocking
-import no.nav.syfo.infrastructure.clients.proxyConfig
+import no.nav.syfo.infrastructure.clients.httpClientProxy
 
 fun getWellKnown(wellKnownUrl: String) = runBlocking {
-    HttpClient(Apache, proxyConfig).use { client ->
+    httpClientProxy().use { client ->
         client.get(wellKnownUrl).body<WellKnown>()
     }
 }

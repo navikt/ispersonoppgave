@@ -29,6 +29,10 @@ The application currently handles these types of Person-Oppgave:
 
 ## Local Development
 
+Requirements:
+
+* JDK 25
+
 ### Get Protected Packages
 Protected navikt-packages are downloaded from Github Package Registry and requires authentication.
 The packages can be downloaded via build.gradle.kts:
